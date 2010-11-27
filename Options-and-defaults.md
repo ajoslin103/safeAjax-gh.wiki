@@ -1,4 +1,3 @@
-```
 		defaults = {
 			ajaxConnector: "./lib/safeAjax/saConnector.php"		  //	backend connector script
 			,cookieName: "sacv4"								  //	cookie setting, default
@@ -21,4 +20,3 @@
 			,jqModal_css: "./lib/safeAjax/js/jqModal.css"		  //	login resource
 			,useJQueryUI: true									  //	use jQuery UI dialogs and routines - avoids jqModal
 		};
-```
