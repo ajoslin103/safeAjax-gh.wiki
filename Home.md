@@ -4,7 +4,9 @@ I wrote this javascript library & php connector pair to password protect web pag
 
 It was originally based upon chris shifletts article: the truth about sessions -- which proposed a best-practice method for creating/maintaining safe sessions and persisting logins via cookies.
 
- -- [calling options] -- 
+ -- [[calling options]] -- [[options and defaults]] -- [[overview]] --
+
+
 
 Version 4.5 extends the Authentication framework to include User Management functions (select/add/delete/update/passwordReset) -- currently implemented in Cassandra, MongoDB, MySQL, and SQLite. NOTE: this style of user management supports users creating/updating/deleting other users with lower permissions than the creator/deletor holds. As such the most-super user needs to be inserted out-of-band -- for which purpose cmdline functions are provided, to avoid the need for db management tools. The MongoDB & Cassandra classes support adding new key:values to the user tables on the fly. Added functionality now includes login/logout/isLoggedIn calls. All the old-style Authenticators have been updated and the old-style Authentication class files are included as Deprecated for now. Pages demonstrating functionality and usability are included (index.html, actions.html, protectedPage.html, and protectedResource.html.
 
