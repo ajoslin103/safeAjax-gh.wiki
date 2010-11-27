@@ -8,6 +8,10 @@ I wrote this plugin to password protect my own web pages/sites and also to safeg
 
 It's been thru a few upgrades over the years, Enjoy !!
 
+Version 5: wrapped to conform to CommonJS module spec
+
+Version 4.5.1: add support for jQueryUI, in login dialogs and exceptions
+
 Version 4.5 extends the Authentication framework to include User Management functions (select/add/delete/update/passwordReset) -- currently implemented in Cassandra, MongoDB, MySQL, and SQLite. NOTE: this style of user management supports users creating/updating/deleting other users with lower permissions than the creator/deletor holds. As such the most-super user needs to be inserted out-of-band -- for which purpose cmdline functions are provided, to avoid the need for db management tools. The MongoDB & Cassandra classes support adding new key:values to the user tables on the fly. All the old-style Authenticators have been updated and the old-style Authentication class files are included as Deprecated for now.
 
 === Web-side Usage === 
@@ -18,7 +22,7 @@ Step 1.
 
 Include safeAjax and identify the connector when your page loads -- OptionsAndDefaults
 
-{{{
+```
 <script type='text/javascript'      src='./lib/safeAjax/jquery.safeAjax_v4.js'></script>
 <script type='text/javascript'>
 $(document).ready(function() {
@@ -30,7 +34,7 @@ $(document).ready(function() {
 	});
 
 </script>
-}}}
+```
 
 Step 2.
 
@@ -44,7 +48,7 @@ The safeAjax-bottlenecked request/response that caused the login to be required 
 
 * javascript (jQuery) calling samples *  -- CallingOptions
 
-{{{
+```
 
 // for our purposes, the backend allows this
 $('#safeAjax').asyncRequest({ load: 'address', id: addrId },function(data){ 
@@ -62,7 +66,7 @@ $('#saveBtn').click(function(){
    });
 });
 
-}}}
+```
 
 === Server-side Usage ===
 
@@ -90,7 +94,7 @@ There are prefix and suffix files (safeAjax_requestStart.php & safeAjax_requestS
 
 Here's a sample server side class file:  
 
-{{{
+```
 
 <?php
 
@@ -117,12 +121,14 @@ class protectedResource implements safeAjax_SiteCode {
 
 ?>
 
-}}}
+```
 
 === Changelog ===
 
 <pre>
 see allen @joslin .net for changes
+11/24/10 - vers 5: rewritten to conform to CommonJS module spec
+11/19/10 - vers 4.5.1: add support for jQueryUI, in login dialogs and exceptions
 09/10/10 - vers 4.5: adding userManagement functions add/modify/delete/find/reset users - access levels are enforced, password reset hash codes are generated/stored upon demand.  Added MySQL & SQLite.
 08/22/10 - vers 4: adding Cassandra and MongoDB authentications, large de-confusion effort. NOTE: syncRequest() deprecates syncDBMS() & asyncRequest() deprecates safeDBMS()
 02/14/10 - vers 3: nearly done !! syncRequest only supports login on page load so far
