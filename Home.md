@@ -1,4 +1,12 @@
-safeAjax is a jQuery library and PHP ajax connector pair using JSON as the communications medium.
+safeAjax is a jQuery library and PHP ajax connector pair using JSON as the communications medium between your website and your backend.
+
+There are two reasons to use safeAjax: to bottleneck your communications so that you can apply consistent security across the board, and to allow the backend to make the decisions as to which actions/resources require login and which do not.  
+
+By encapsulating the administration and security functions to the server-side of the conduit, and implementing the login functionality in the client side of the conduit this removes the need for 99% of the code you might have to write to implement security. The code supports Authentication levels from 0 to the chosen Authenticators maximum numerical value, you can adjust your security granularity from on/off to a virtually infinite number of levels. 
+
+The serverside codebase needs only to call a single [Authenticator] routine to determine if the user has the appropriate rights to execute the requested code.  If the user does not, then the conduit enforces login until they supply the required credentials -- whereupon the request is completed.
+
+Authenticators are supplied for Cassandra, MongoDB, MySQL, SQLite, and Algorithm. The backend code does not need to know which style is/was in use.
 
 I wrote this javascript library & php connector pair to password protect web pages and safeguard my ajax communications and database actions from my web pages.
 
