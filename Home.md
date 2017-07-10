@@ -3,6 +3,8 @@ This codebase has been abandoned in favor of Laravel
 
 (personally, I then abandoned Laravel in favor of AdonisJS)
 
+<hr>
+
 safeAjax is a jQuery library and PHP ajax connector pair using JSON as the communications medium between your website and your backend.
 
 There are two reasons to use safeAjax: to bottleneck your communications so that you can apply consistent security across the board, and to allow the backend to make the decisions as to which actions/resources require login and which do not.  
